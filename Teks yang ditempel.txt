@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tiputipu777</title>
+<meta name="claude:search" content="Game mesin slot 3D dengan koin virtual, pilihan 3 atau 5 gulungan, bonus harian, dan riwayat kemenangan. Tanpa uang asli.">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+:root{--bg:#dff3ee;--ink:#15323a;--cab:#c8243c;--gold:#ffc531;--reel:#fffdf6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10262d;--ink:#e8f6f2;color-scheme:dark}
+}
+:root[data-theme=dark]{--bg:#10262d;--ink:#e8f6f2;color-scheme:dark}
+#tt *{box-sizing:border-box}
+#tt{margin:0;padding:0;background:var(--bg);color:var(--ink);font:600 15px/1.35 Nunito,system-ui,sans-serif;text-align:center}
+#tt h2,#tt p,#tt li,#tt summary,#tt label{font-family:inherit}
+#tt h2,#tt p,#tt li{color:inherit}
+#tt h1,#tt h2{text-transform:none}
+#tt h1{font:clamp(26px,8vw,44px) Bungee,Impact,sans-serif;color:var(--gold);margin:0 0 8px;line-height:1.1}
+#tt .cab{background:var(--cab);border:6px solid var(--gold);padding:12px 10px;color:#fff;display:flex;flex-direction:column;min-height:100%}
+#tt .bar{display:flex;justify-content:space-between;font-weight:900;padding:0 8px 10px}
+#tt #reels{display:flex;gap:4px;justify-content:center;position:relative;flex:1 0 200px;overflow:hidden;background:#3b0a12;border-radius:12px;--f:64px;--r:119px;--s:36px;perspective:calc(var(--f)*11)}
+#tt #reels:after{content:"";position:absolute;inset:0;background:linear-gradient(#000b,transparent 30%,transparent 70%,#000b)}
+#tt #reels:before{content:"";position:absolute;left:0;right:0;top:calc(50% - var(--f)/2);height:var(--f);border-block:3px solid var(--gold);z-index:2}
+#tt .reel{flex:1;max-width:calc(var(--f)*1.5);position:relative;transform-style:preserve-3d;top:calc(50% - var(--f)/2);height:var(--f)}
+#tt .drum{position:absolute;inset:0;transform-style:preserve-3d}
+#tt .face{position:absolute;inset:0;display:grid;place-items:center;background:var(--reel);color:#15323a;font-size:var(--s);border-bottom:1px solid #ccc;backface-visibility:hidden}
+#tt .seven{font-family:Bungee,Impact;color:#d5102f;font-size:.72em}
+#tt .b{font-family:Bungee,Impact;font-size:.53em}
+#tt #msg{min-height:44px;display:grid;place-items:center;font-weight:900;font-size:17px}
+#tt button{font:900 15px Nunito,system-ui;border:0;border-radius:99px;padding:10px 14px;background:#fff;color:#15323a;cursor:pointer}
+#tt button:disabled{opacity:.5}
+#tt button[aria-pressed=true]{background:var(--gold)}
+#tt button:focus-visible{outline:3px solid #39a9ff}
+#tt #spin{width:100%;font:28px Bungee,Impact;background:var(--gold);box-shadow:0 6px #9c6b00;margin:10px 0 6px;padding:14px}
+#tt #spin:active{transform:translateY(4px);box-shadow:0 2px #9c6b00}
+#tt summary{cursor:pointer;font-weight:900;background:#fff;color:#15323a;border-radius:99px;padding:10px;margin-top:8px;list-style:none}
+#tt details .row{margin-top:8px}
+#tt label{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+#tt input[type=range]{flex:1;max-width:60%;accent-color:var(--gold)}
+#tt .row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#tt .win #reels{animation:glow .4s 5 alternate}
+@keyframes glow{to{box-shadow:0 0 30px 10px var(--gold)}}
+#tt .coin{position:fixed;top:-30px;font-size:24px;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+#tt section{text-align:left;max-width:640px;margin:14px auto 0;padding:0 14px}
+#tt h2{font-size:17px}
+#tt ul{padding:0;list-style:none}
+#tt li{padding:5px 0;border-bottom:1px solid #8885}
+@media(prefers-reduced-motion:reduce){#tt .coin{display:none}
+#tt .win #reels{animation:none}
+}
+@media(orientation:landscape) and (max-height:520px){#tt .cab{display:grid;grid-template-columns:1.5fr 1fr;column-gap:12px;align-content:start}
+#tt .cab>*{grid-column:2}
+#tt #reels{grid-column:1;grid-row:1/span 9;align-self:start;position:sticky;top:12px;height:calc(100dvh - 36px)}
+#tt h1{font-size:24px}
+#tt #msg{min-height:32px}
+}
+
+#tt.fs{position:fixed;inset:0;z-index:2147483000;overflow:hidden auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+</style></head><body><main id="tt">
+<div class="cab" id="cab">
+<h1>tiputipu777</h1>
+<div class="bar"><span>&#129689; <span id="coins"></span> koin</span><span>Menang: <span id="last">0</span></span></div>
+<div id="cheat"></div>
+<div id="reels"></div>
+<div id="msg" aria-live="polite">Tekan SPIN untuk mulai</div>
+<div class="row" id="bets"></div>
+<button id="spin">SPIN</button>
+<div class="row"><button id="auto" aria-pressed="false">&#128257; Auto 20&#215;</button><button id="full">&#9974; Layar penuh</button></div>
+<details id="menu"><summary>&#9776; Menu</summary>
+<div class="row"><button id="mute">&#128266; Suara: nyala</button><button id="mus">&#127925; Musik: mati</button></div>
+<label>Volume suara <input type="range" id="vs" max="100"></label><label>Volume musik <input type="range" id="vm" max="100"></label>
+<div class="row" id="levels"><button data-l="easy">Easy</button><button data-l="medium">Medium</button><button data-l="hard">Hard</button></div>
+<p id="lvinfo"></p>
+<div class="row"><button data-f="win" aria-pressed="false">&#127942; Win: off</button><button data-f="loss" aria-pressed="false">&#128128; Loss: off</button></div>
+<div class="row"><button id="autox" aria-pressed="false">&#9854;&#65039; Auto terus: off</button></div>
+<div class="row"><button id="mode">5 gulungan</button><button id="daily">&#127873; Bonus harian</button><button id="hide">&#128584; Sembunyikan info</button></div>
+</details>
+</div>
+<section><h2>Riwayat kemenangan</h2><ul id="hist"></ul></section>
+<section><h2>Tabel hadiah (kali taruhan)</h2><div id="pay"></div>
+<p>Koin hanya mainan: tidak bisa dibeli, ditukar, atau dicairkan. Hasil putaran acak, kecuali saat mode Win atau Loss menyala.</p></section>
+</main>
+<script>
+const tt=document.getElementById('tt'),$=i=>tt.querySelector('#'+i);
+// di Blogger: tutup layar hanya di halaman postingan, bukan di beranda
+if(tt.parentNode===document.body||/\.html$/.test(location.pathname)){document.body.append(tt);tt.classList.add('fs');document.documentElement.style.overflow='hidden'}
+const S={c:'\u{1f352}',l:'\u{1f34b}',g:'\u{1f347}',B:'<span class="b">BAR</span>',7:'<span class="seven">777</span>',J:'\u{1f48e}'};
+const strip=['c','l','g','7','c','l','B','J','c','l','g','B'];
+const P3={c:10,l:12,g:20,B:40,7:100,J:300},P5={c:1,l:1,g:3,B:4,7:12,J:30};
+let st={coins:1000,hist:[],day:''};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('tt777')))}catch(e){}
+const save=()=>{try{localStorage.setItem('tt777',JSON.stringify(st))}catch(e){}};
+let n=3,bet=10,busy=false,sound=true,ac,angles=[];
+function tone(f,d=.08,t=0){if(!sound||!+st.vs)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0014*st.vs,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+function build(){angles=Array(n).fill(0);$('reels').innerHTML=angles.map(()=>'<div class="reel"><div class="drum" style="transform:translateZ(calc(var(--r)*-1))">'+strip.map((k,i)=>`<div class="face" style="transform:rotateX(${i*30}deg) translateZ(var(--r))">${S[k]}</div>`).join('')+'</div></div>').join('');
+$('pay').innerHTML=Object.keys(S).map(k=>n==3?`<div>${S[k]} tiga sama: ${P3[k]}\u{d7}</div>`:`<div>${S[k]} 3 / 4 / 5 buah: ${P5[k]} / ${P5[k]*5} / ${P5[k]*20}\u{d7}</div>`).join('')+(n==3?'<div>Tepat dua \u{1f352}: 1\u{d7}</div>':'<div>Dihitung di garis tengah, posisi bebas.</div>')}
+function ui(){$('coins').textContent=st.coins.toLocaleString('id');
+$('spin').disabled=busy||st.coins<bet;$('mode').disabled=busy;$('mode').textContent=n==3?'5 gulungan':'3 gulungan';
+$('daily').disabled=st.day===new Date().toDateString();
+$('bets').innerHTML='';[10,25,50,100].forEach(v=>{const b=document.createElement('button');b.textContent='Taruhan '+v;b.textContent=v;b.setAttribute('aria-pressed',v==bet);b.setAttribute('aria-label','Taruhan '+v);b.disabled=busy;b.onclick=()=>{bet=v;ui()};$('bets').append(b)});
+$('hist').innerHTML=st.hist.map(h=>`<li>${h}</li>`).join('')||'<li>Belum ada. Putar gulungannya!</li>'}
+function score(r){const c={};r.forEach(k=>c[k]=(c[k]||0)+1);
+if(n==3){for(const k in c)if(c[k]==3)return P3[k];return c.c==2?1:0}
+for(const k in c)if(c[k]>=3)return P5[k]*[1,5,20][c[k]-3];return 0}
+$('spin').onclick=()=>{if(busy||st.coins<bet)return;busy=true;st.coins-=bet;$('cab').classList.remove('win');$('msg').textContent='Berputar\u{2026}';
+const idx=pick(),mode=force,res=idx.map(i=>strip[i]),win=Math.round(score(res)*bet*LV[st.lv]),wager=bet;
+st.coins+=win;save();ui();$('coins').textContent=(st.coins-win).toLocaleString('id');
+tt.querySelectorAll('.drum').forEach((d,r)=>{const dur=1.4+r*.35,target=-idx[r]*30;angles[r]=Math.ceil(angles[r]/360)*360+360*(4+r)+((target%360)+360)%360;d.style.transition=`transform ${dur}s cubic-bezier(.15,.7,.25,1.04)`;d.style.transform=`translateZ(calc(var(--r)*-1)) rotateX(${angles[r]}deg)`;
+// faces sit at +i*30deg, so the drum turns by -i*30deg (mod 360)
+tone(200+r*60,.12,dur)});
+for(let i=0;i<14;i++)tone(500+i%3*80,.03,i*.09);
+setTimeout(()=>{busy=false;$('last').textContent=win;
+if(win){$('cab').classList.add('win');const jp=win>=wager*40;$('msg').textContent=(jp?'JACKPOT! ':'Menang! ')+'+'+win+' koin';
+[523,659,784,1047].forEach((f,i)=>tone(f,.2,i*.12));
+for(let i=0;i<(jp?60:18);i++){const e=document.createElement('div');e.className='coin';e.textContent='\u{1fa99}';e.style.left=Math.random()*95+'%';e.style.animationDelay=Math.random()+'s';tt.append(e);setTimeout(()=>e.remove(),2800)}
+st.hist.unshift(`${res.map(k=>S[k]).join(' ')} +${win} koin, ${new Date().toLocaleTimeString('id',{hour:'2-digit',minute:'2-digit'})}`);st.hist.length=Math.min(st.hist.length,10);save()}
+else $('msg').textContent=st.coins<10?'Koin habis. Ambil bonus harian besok atau hari ini jika tersedia.':'Belum beruntung';
+if(mode=='loss'){$('msg').textContent='GAME OVER';if(auto!==Infinity){auto=0;label()}}ui();next()},(1.4+(n-1)*.35)*1000+100)};
+let auto=0,timer;
+function label(){const x=auto===Infinity,y=auto>0&&!x;$('auto').textContent=y?'\u{23f9} Stop ('+auto+')':'\u{1f501} Auto 20\u{d7}';$('auto').setAttribute('aria-pressed',y);$('autox').textContent='\u{267e}\u{fe0f} Auto terus: '+(x?'on':'off');$('autox').setAttribute('aria-pressed',x)}
+function refill(){if(st.coins<bet){st.coins=1000;save();ui()}}
+function next(){if(!auto)return;if(auto===Infinity)refill();else{auto--;if(st.coins<bet)auto=0}label();if(auto)timer=setTimeout(()=>$('spin').click(),900)}
+function start(v){clearTimeout(timer);auto=auto&&(auto===Infinity)==(v===Infinity)?0:v;if(auto){if(auto===Infinity)refill();if(st.coins<bet)auto=0;else if(!busy)$('spin').click()}label()}
+$('auto').onclick=()=>start(20);$('autox').onclick=()=>start(Infinity);
+$('mode').onclick=()=>{n=n==3?5:3;build();ui()};
+$('daily').onclick=()=>{st.day=new Date().toDateString();st.coins+=500;save();$('msg').textContent='Bonus harian +500 koin';tone(880,.3);ui()};
+const LV={easy:1.5,medium:1,hard:.6};st.lv=LV[st.lv]?st.lv:'medium';st.vs=st.vs??50;st.vm=st.vm??40;
+function level(){tt.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==st.lv));$('lvinfo').textContent='Hadiah dikali '+String(LV[st.lv]).replace('.',',')+'. Peluang simbol sama di semua level.'}
+tt.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{st.lv=b.dataset.l;save();level()});
+['vs','vm'].forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=+$(k).value;save()}});
+$('mute').onclick=()=>{sound=!sound;$('mute').textContent=sound?'\u{1f50a} Suara: nyala':'\u{1f507} Suara: mati'};
+let song,note=0;const tune=[262,330,392,330,294,349,440,349];
+$('mus').onclick=()=>{if(song){clearInterval(song);song=0}else{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();song=setInterval(()=>{const f=tune[note++%8];if(!+st.vm)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.002*st.vm,s);g.gain.exponentialRampToValueAtTime(.001,s+.28);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.3)},300)}$('mus').textContent=song?'\u{1f3b5} Musik: nyala':'\u{1f3b5} Musik: mati'};
+$('hide').onclick=()=>{const s=[...tt.querySelectorAll('section')],h=!s[0].hidden;s.forEach(x=>x.hidden=h);$('hide').textContent=h?'\u{1f441} Tampilkan info':'\u{1f648} Sembunyikan info'};
+level();
+let force='';
+function pick(){if(force=='win'){const i=Math.random()*12|0;return angles.map(()=>i)}let x;do{x=angles.map(()=>Math.random()*12|0)}while(force=='loss'&&score(x.map(i=>strip[i]))>0);return x}
+tt.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{force=force==b.dataset.f?'':b.dataset.f;tt.querySelectorAll('[data-f]').forEach(x=>{const on=x.dataset.f==force;x.setAttribute('aria-pressed',on);x.textContent=(x.dataset.f=='win'?'\u{1f3c6} Win: ':'\u{1f480} Loss: ')+(on?'on':'off')});$('cheat').textContent=force?'Hasil diatur: selalu '+(force=='win'?'menang':'kalah'):''});
+// ukuran gulungan mengikuti ruang yang tersedia
+function fit(){const e=$('reels'),w=(e.clientWidth-4*(n-1))/n,f=Math.max(50,Math.min(e.clientHeight/3.1,w*1.95));e.style.setProperty('--f',f+'px');e.style.setProperty('--r',f*1.86+'px');e.style.setProperty('--s',Math.min(f*.56,w*.5)+'px')}
+new ResizeObserver(fit).observe($('reels'));$('mode').addEventListener('click',fit);
+const D=document,R=D.documentElement,isFull=()=>D.fullscreenElement||D.webkitFullscreenElement;
+if(!(R.requestFullscreen||R.webkitRequestFullscreen))$('full').hidden=true;
+$('full').onclick=async()=>{try{await(isFull()?(D.exitFullscreen||D.webkitExitFullscreen).call(D):(R.requestFullscreen||R.webkitRequestFullscreen).call(R))}catch(e){$('msg').textContent='Layar penuh tidak didukung di sini'}};
+['fullscreenchange','webkitfullscreenchange'].forEach(x=>D.addEventListener(x,()=>$('full').textContent=isFull()?'\u{2715} Keluar':'\u{26f6} Layar penuh'));
+build();ui();fit();
+</script></body></html>
